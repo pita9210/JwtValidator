@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline';">
+  <title>JWT Decoder & Validator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>
+        <svg class="shield-icon" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/>
+        </svg>
+        JWT Decoder & Validator
+      </h1>
+  <p class="subtitle">Safely decode and validate JSON Web Tokens</p>
+    </div>
+
+    <div class="grid">
+      <!-- Panel izquierdo -->
+      <div>
+        <div class="card">
+          <h2>JWT Token</h2>
+          <textarea id="tokenInput" placeholder="Paste your JWT here..."></textarea>
+          <div id="errorAlert"></div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h2>Validate Signature (HMAC-SHA256)</h2>
+          <div class="input-with-toggle">
+            <input type="password" id="secretInput" placeholder="Secret or key...">
+            <button class="toggle-btn" id="toggleSecret" type="button" aria-label="Show/Hide secret">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+          <button id="validateBtn" class="btn-primary">Validate Signature</button>
+          <div id="validationAlert"></div>
+        </div>
+      </div>
+
+      <!-- Panel derecho -->
+      <div>
+        <div class="card">
+          <h2>
+            Header
+            <button class="copy-btn" id="copyHeader" style="display: none;" aria-label="Copy header">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </h2>
+          <pre id="headerOutput" class="header-color">// Header will appear here</pre>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h2>
+            Payload
+            <button class="copy-btn" id="copyPayload" style="display: none;" aria-label="Copy payload">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </h2>
+          <pre id="payloadOutput" class="payload-color">// Payload will appear here</pre>
+          <div id="expirationAlert"></div>
+        </div>
+
+        <div class="card" style="margin-top: 20px;">
+          <h2>
+            Signature
+            <button class="copy-btn" id="copySignature" style="display: none;" aria-label="Copy signature">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"></path>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </h2>
+          <pre id="signatureOutput" class="signature-color">// Signature will appear here</pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="card security-note">
+      <div class="alert alert-info">
+
+        <div>
+          <strong>Security note:</strong> This tool processes tokens locally. 
+          No data is sent to external servers. 
+          For maximum security in production, always validate tokens on the backend server.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../../dist/renderer/renderer/app.js"></script>
+</body>
+</html>
